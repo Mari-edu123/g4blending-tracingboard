@@ -339,7 +339,7 @@
     for (var i = 0; i < 3; i++) {
       var ch = target[i];
       var others = shuffle(pools[i].filter(function (c) { return c !== ch; })).slice(0, i === 1 ? 4 : 5);
-      opts[i] = shuffle(others.concat(ch));
+      opts[i] = others.concat(ch).sort(); /* alphabetical flip order */
       slot[i] = Math.floor(Math.random() * opts[i].length);
     }
     if (isCorrect()) slot[0] = (slot[0] + 1) % opts[0].length;
